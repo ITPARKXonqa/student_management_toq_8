@@ -1,3 +1,10 @@
+<?php 
+include "../config/db.php";
+$sql = "SELECT * FROM students";
+$data = $conn->prepare($sql);
+$data->execute();
+$students = $data->fetchAll(PDO::FETCH_ASSOC);
+?>
 <!DOCTYPE html>
 <html lang="uz">
 <head>
@@ -82,6 +89,12 @@
 
         <label>Telefon</label>
         <input type="text" name="phone" required>
+        <select name="teacher_id" id="">
+            <?php foreach($students as $teacher): ?>
+                <option value="<?= $teacher['id'] ?>"><?= $teacher['first_name'] ?> <?= $teacher['last_name'] ?></option>
+            <?php endforeach; ?>
+        </select>
+        
 
         <label>Manzil</label>
         <textarea name="address" rows="3" required></textarea>
